@@ -10,7 +10,11 @@ import com.liferay.change.tracking.model.CTCollection;
 import com.liferay.change.tracking.service.CTCollectionLocalService;
 import com.liferay.fragment.constants.FragmentPortletKeys;
 import com.liferay.layout.admin.kernel.model.LayoutTypePortletConstants;
+import com.liferay.layout.page.template.constants.LayoutPageTemplateEntryTypeConstants;
+import com.liferay.layout.page.template.model.LayoutPageTemplateEntry;
+import com.liferay.layout.page.template.test.util.LayoutPageTemplateTestUtil;
 import com.liferay.layout.test.util.ContentLayoutTestUtil;
+import com.liferay.layout.test.util.DesignLibraryTestUtil;
 import com.liferay.layout.test.util.LayoutTestUtil;
 import com.liferay.petra.lang.SafeCloseable;
 import com.liferay.petra.string.StringPool;
@@ -40,6 +44,7 @@ import com.liferay.portal.kernel.test.TestInfo;
 import com.liferay.portal.kernel.test.context.ContextUserReplace;
 import com.liferay.portal.kernel.test.rule.AggregateTestRule;
 import com.liferay.portal.kernel.test.rule.DeleteAfterTestRun;
+import com.liferay.portal.kernel.test.util.FeatureFlagTestUtil;
 import com.liferay.portal.kernel.test.util.GroupTestUtil;
 import com.liferay.portal.kernel.test.util.RandomTestUtil;
 import com.liferay.portal.kernel.test.util.RoleTestUtil;
@@ -53,6 +58,8 @@ import com.liferay.portal.kernel.util.Portal;
 import com.liferay.portal.kernel.util.PortletKeys;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.UnicodeProperties;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
+import com.liferay.portal.test.rule.FeatureFlag;
 import com.liferay.portal.test.rule.Inject;
 import com.liferay.portal.test.rule.LiferayIntegrationTestRule;
 import com.liferay.portal.test.rule.PermissionCheckerMethodTestRule;
@@ -222,6 +229,47 @@ public class LayoutServiceTest {
 
 			_layoutService.copyLayoutContent(controlPanelLayout, targetLayout);
 		}
+	}
+
+	@FeatureFlag("LPD-57283")
+	@Test
+	@TestInfo("LPD-108823")
+	public void testCopyLayoutToAnotherSiteWithDesignLibraryMasterLayout()
+		throws Exception {
+
+		FeatureFlagTestUtil.invokeFeatureFlagListeners(
+			_group.getCompanyId(), true, "LPD-57283");
+
+		Group designLibraryGroup = DesignLibraryTestUtil.addDesignLibraryGroup(
+			_group.getGroupId(), true);
+
+		LayoutPageTemplateEntry masterLayoutPageTemplateEntry =
+			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
+				designLibraryGroup.getGroupId(),
+				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
+				WorkflowConstants.STATUS_APPROVED);
+
+		LayoutTestUtil.assertMasterLayout(
+			_copyLayout(
+				TestPropsValues.getGroupId(),
+				_updateMasterLayoutPageTemplateEntry(
+					designLibraryGroup,
+					LayoutTestUtil.addTypeContentLayout(_group),
+					masterLayoutPageTemplateEntry)),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(), 0);
+
+		Layout layout = _copyLayout(
+			TestPropsValues.getGroupId(),
+			_updateMasterLayoutPageTemplateEntry(
+				designLibraryGroup, LayoutTestUtil.addTypePortletLayout(_group),
+				masterLayoutPageTemplateEntry));
+
+		Assert.assertNull(layout.fetchDraftLayout());
+
+		LayoutTestUtil.assertMasterLayout(
+			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(), 0);
 	}
 
 	@Test(expected = PrincipalException.class)
@@ -808,6 +856,17 @@ public class LayoutServiceTest {
 
 		_assertPortletIdsInColumn(1, layout.getPlid(), column1PortletIds);
 		_assertPortletIdsInColumn(2, layout.getPlid(), column2PortletIds);
+	}
+
+	private Layout _updateMasterLayoutPageTemplateEntry(
+			Group designLibraryGroup, Layout layout,
+			LayoutPageTemplateEntry masterLayoutPageTemplateEntry)
+		throws Exception {
+
+		return _layoutLocalService.updateMasterLayoutPageTemplateEntry(
+			layout.getGroupId(), layout.isPrivateLayout(), layout.getLayoutId(),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode());
 	}
 
 	private static final String[] _COLUMN_1_PORTLET_NAMES = {
