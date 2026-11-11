@@ -265,6 +265,21 @@ public class EditLayoutDesignMVCActionCommand extends BaseMVCActionCommand {
 				faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
 				serviceContext);
 
+			String masterLayoutPageTemplateEntryScopeERC = ParamUtil.getString(
+				uploadPortletRequest, "masterLayoutPageTemplateEntryScopeERC",
+				layout.getMasterLayoutPageTemplateEntryScopeERC());
+
+			if (!StringUtil.equals(
+					masterLayoutPageTemplateEntryScopeERC,
+					layout.getMasterLayoutPageTemplateEntryScopeERC())) {
+
+				layout =
+					_layoutLocalService.updateMasterLayoutPageTemplateEntry(
+						groupId, layout.isPrivateLayout(), layout.getLayoutId(),
+						masterLayoutPageTemplateEntryERC,
+						masterLayoutPageTemplateEntryScopeERC);
+			}
+
 			_updateClientExtensionEntryRels(
 				actionRequest, layout, themeDisplay.getUserId());
 
