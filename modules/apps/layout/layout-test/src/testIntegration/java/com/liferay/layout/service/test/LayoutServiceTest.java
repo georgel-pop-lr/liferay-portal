@@ -243,16 +243,7 @@ public class LayoutServiceTest {
 		try (ContextUserReplace contextUserReplace = new ContextUserReplace(
 				user)) {
 
-			ServiceContext serviceContext =
-				ServiceContextTestUtil.getServiceContext(
-					_group, TestPropsValues.getUserId());
-
-			serviceContext.setRequest(new MockHttpServletRequest());
-
-			_layoutService.copyLayout(
-				_group.getGroupId(), layout.isPrivateLayout(),
-				RandomTestUtil.randomLocaleStringMap(), false, false, false,
-				layout.getPlid(), serviceContext);
+			_copyLayout(_group.getGroupId(), layout);
 		}
 	}
 
@@ -772,6 +763,19 @@ public class LayoutServiceTest {
 			StringUtil.split(
 				layoutTypeSettingsUnicodeProperties.getProperty(
 					"column-" + columnIndex)));
+	}
+
+	private Layout _copyLayout(long groupId, Layout layout) throws Exception {
+		ServiceContext serviceContext =
+			ServiceContextTestUtil.getServiceContext(
+				groupId, TestPropsValues.getUserId());
+
+		serviceContext.setRequest(new MockHttpServletRequest());
+
+		return _layoutService.copyLayout(
+			groupId, layout.isPrivateLayout(),
+			RandomTestUtil.randomLocaleStringMap(), false, false, false,
+			layout.getPlid(), serviceContext);
 	}
 
 	private void _publishLayouts(Layout... layouts) throws Exception {
