@@ -1364,13 +1364,9 @@ public class LayoutLocalServiceTest {
 			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
 			designLibraryGroup.getExternalReferenceCode());
 
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
-			layout.getMasterLayoutPageTemplateEntryERC());
-		Assert.assertEquals(
-			designLibraryGroup.getExternalReferenceCode(),
-			layout.getMasterLayoutPageTemplateEntryScopeERC());
-		Assert.assertEquals(0, layout.getMasterLayoutPlid());
+		LayoutTestUtil.assertMasterLayout(
+			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(), 0);
 
 		DepotEntry depotEntry = _depotEntryLocalService.getGroupDepotEntry(
 			designLibraryGroup.getGroupId());
