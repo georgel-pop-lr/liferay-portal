@@ -10,6 +10,7 @@ import com.liferay.layout.page.template.constants.LayoutPageTemplateEntryTypeCon
 import com.liferay.layout.page.template.model.LayoutPageTemplateEntry;
 import com.liferay.layout.page.template.test.util.LayoutPageTemplateTestUtil;
 import com.liferay.layout.test.util.DesignLibraryTestUtil;
+import com.liferay.layout.test.util.LayoutTestUtil;
 import com.liferay.layout.utility.page.kernel.constants.LayoutUtilityPageEntryConstants;
 import com.liferay.layout.utility.page.model.LayoutUtilityPageEntry;
 import com.liferay.layout.utility.page.service.LayoutUtilityPageEntryLocalService;
@@ -77,30 +78,6 @@ public class AddLayoutUtilityPageEntryMVCActionCommandTest {
 			_addLayoutUtilityPageEntryMVCActionCommand,
 			"_addLayoutUtilityPageEntry", new Class<?>[] {ActionRequest.class},
 			mockLiferayPortletActionRequest);
-	}
-
-	private void _assertMasterLayout(
-		Group group, Layout layout,
-		LayoutPageTemplateEntry masterLayoutPageTemplateEntry) {
-
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
-			layout.getMasterLayoutPageTemplateEntryERC());
-		Assert.assertEquals(
-			group.getExternalReferenceCode(),
-			layout.getMasterLayoutPageTemplateEntryScopeERC());
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getPlid(),
-			layout.getMasterLayoutPlid());
-
-		Layout draftLayout = layout.fetchDraftLayout();
-
-		Assert.assertEquals(
-			group.getExternalReferenceCode(),
-			draftLayout.getMasterLayoutPageTemplateEntryScopeERC());
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getPlid(),
-			draftLayout.getMasterLayoutPlid());
 	}
 
 	private MockLiferayPortletActionRequest _getMockLiferayPortletActionRequest(
@@ -189,10 +166,22 @@ public class AddLayoutUtilityPageEntryMVCActionCommandTest {
 		LayoutUtilityPageEntry layoutUtilityPageEntry =
 			_addLayoutUtilityPageEntry(mockLiferayPortletActionRequest);
 
-		_assertMasterLayout(
-			designLibraryGroup,
-			_layoutLocalService.getLayout(layoutUtilityPageEntry.getPlid()),
-			masterLayoutPageTemplateEntry);
+		Layout layout = _layoutLocalService.getLayout(
+			layoutUtilityPageEntry.getPlid());
+
+		LayoutTestUtil.assertMasterLayout(
+			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(),
+			masterLayoutPageTemplateEntry.getPlid());
+
+		Layout draftLayout = layout.fetchDraftLayout();
+
+		Assert.assertEquals(
+			designLibraryGroup.getExternalReferenceCode(),
+			draftLayout.getMasterLayoutPageTemplateEntryScopeERC());
+		Assert.assertEquals(
+			masterLayoutPageTemplateEntry.getPlid(),
+			draftLayout.getMasterLayoutPlid());
 	}
 
 	@Inject(

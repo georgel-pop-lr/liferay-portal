@@ -319,7 +319,7 @@ public class EditLayoutDesignMVCActionCommandTest {
 
 		LayoutTestUtil.assertMasterLayout(
 			_layoutLocalService.getLayout(draftLayout.getPlid()),
-			masterLayoutPageTemplateEntry,
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
 			designLibraryGroup.getExternalReferenceCode(),
 			masterLayoutPageTemplateEntry.getPlid());
 
@@ -327,7 +327,7 @@ public class EditLayoutDesignMVCActionCommandTest {
 
 		LayoutTestUtil.assertMasterLayout(
 			_layoutLocalService.getLayout(draftLayout.getPlid()),
-			masterLayoutPageTemplateEntry,
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
 			designLibraryGroup.getExternalReferenceCode(),
 			masterLayoutPageTemplateEntry.getPlid());
 
@@ -354,7 +354,8 @@ public class EditLayoutDesignMVCActionCommandTest {
 
 		LayoutTestUtil.assertMasterLayout(
 			_layoutLocalService.getLayout(draftLayout.getPlid()),
-			disconnectedMasterLayoutPageTemplateEntry,
+			disconnectedMasterLayoutPageTemplateEntry.
+				getExternalReferenceCode(),
 			disconnectedDesignLibraryGroup.getExternalReferenceCode(), 0);
 
 		LayoutPageTemplateEntry siteMasterLayoutPageTemplateEntry =
@@ -374,8 +375,8 @@ public class EditLayoutDesignMVCActionCommandTest {
 
 		LayoutTestUtil.assertMasterLayout(
 			_layoutLocalService.getLayout(draftLayout.getPlid()),
-			siteMasterLayoutPageTemplateEntry, StringPool.BLANK,
-			siteMasterLayoutPageTemplateEntry.getPlid());
+			siteMasterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			StringPool.BLANK, siteMasterLayoutPageTemplateEntry.getPlid());
 	}
 
 	@Test
@@ -416,24 +417,6 @@ public class EditLayoutDesignMVCActionCommandTest {
 				() -> _updateLayout(
 					draftLayout, mockMultipartHttpServletRequest));
 		}
-	}
-
-	private void _assertMasterLayout(
-			LayoutPageTemplateEntry masterLayoutPageTemplateEntry,
-			String masterLayoutPageTemplateEntryScopeERC, long plid)
-		throws Exception {
-
-		Layout layout = _layoutLocalService.getLayout(plid);
-
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
-			layout.getMasterLayoutPageTemplateEntryERC());
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntryScopeERC,
-			layout.getMasterLayoutPageTemplateEntryScopeERC());
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getPlid(),
-			layout.getMasterLayoutPlid());
 	}
 
 	private MockActionRequest _getMockActionRequest(Layout layout)
@@ -548,7 +531,6 @@ public class EditLayoutDesignMVCActionCommandTest {
 		ReflectionTestUtil.invoke(
 			_mvcActionCommand, "_updateLayout",
 			new Class<?>[] {
-			MockActionRequest mockActionRequest,
 				ActionRequest.class, ActionResponse.class,
 				UploadPortletRequest.class
 			},
@@ -560,6 +542,7 @@ public class EditLayoutDesignMVCActionCommandTest {
 	}
 
 	private void _updateLayout(
+			MockActionRequest mockActionRequest,
 			String masterLayoutPageTemplateEntryERC,
 			String masterLayoutPageTemplateEntryScopeERC)
 		throws Exception {
