@@ -173,15 +173,11 @@ public class AddLayoutUtilityPageEntryMVCActionCommandTest {
 			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
 			designLibraryGroup.getExternalReferenceCode(),
 			masterLayoutPageTemplateEntry.getPlid());
-
-		Layout draftLayout = layout.fetchDraftLayout();
-
-		Assert.assertEquals(
+		LayoutTestUtil.assertMasterLayout(
+			layout.fetchDraftLayout(),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
 			designLibraryGroup.getExternalReferenceCode(),
-			draftLayout.getMasterLayoutPageTemplateEntryScopeERC());
-		Assert.assertEquals(
-			masterLayoutPageTemplateEntry.getPlid(),
-			draftLayout.getMasterLayoutPlid());
+			masterLayoutPageTemplateEntry.getPlid());
 	}
 
 	@Inject(
