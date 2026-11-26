@@ -114,7 +114,8 @@ public class ConvertEmptyLayoutMVCActionCommandTest {
 		throws Exception {
 
 		_testConvertEmptyLayoutToContentLayoutWithDesignLibraryMasterLayoutPlid();
-		_testConvertEmptyLayoutToContentLayoutWithMasterLayoutPlid();
+		_testConvertEmptyLayoutToContentLayoutWithMasterLayoutPlid(
+			_group.getGroupId(), StringPool.BLANK);
 	}
 
 	@FeatureFlag("LPD-57283")
@@ -303,32 +304,18 @@ public class ConvertEmptyLayoutMVCActionCommandTest {
 
 		Group designLibraryGroup = _addDesignLibraryGroup();
 
-		LayoutPageTemplateEntry masterLayoutPageTemplateEntry =
-			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
-				designLibraryGroup.getGroupId(),
-				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
-				WorkflowConstants.STATUS_APPROVED);
-
-		Layout layout = _convertEmptyLayout(
-			LayoutTestUtil.addTypeEmptyLayout(_group), 0,
-			masterLayoutPageTemplateEntry.getPlid(),
-			LayoutConstants.TYPE_CONTENT);
-
-		Assert.assertTrue(layout.isTypeContent());
-
-		LayoutTestUtil.assertMasterLayout(
-			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
-			designLibraryGroup.getExternalReferenceCode(),
-			masterLayoutPageTemplateEntry.getPlid());
+		_testConvertEmptyLayoutToContentLayoutWithMasterLayoutPlid(
+			designLibraryGroup.getGroupId(),
+			designLibraryGroup.getExternalReferenceCode());
 	}
 
-	private void _testConvertEmptyLayoutToContentLayoutWithMasterLayoutPlid()
+	private void _testConvertEmptyLayoutToContentLayoutWithMasterLayoutPlid(
+			long groupId, String masterLayoutPageTemplateEntryScopeERC)
 		throws Exception {
 
 		LayoutPageTemplateEntry masterLayoutPageTemplateEntry =
 			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
-				_group.getGroupId(),
-				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
+				groupId, LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
 				WorkflowConstants.STATUS_APPROVED);
 
 		Layout layout = _convertEmptyLayout(
@@ -340,7 +327,8 @@ public class ConvertEmptyLayoutMVCActionCommandTest {
 
 		LayoutTestUtil.assertMasterLayout(
 			layout, masterLayoutPageTemplateEntry.getExternalReferenceCode(),
-			StringPool.BLANK, masterLayoutPageTemplateEntry.getPlid());
+			masterLayoutPageTemplateEntryScopeERC,
+			masterLayoutPageTemplateEntry.getPlid());
 	}
 
 	private void _testConvertEmptyLayoutToContentLayoutWithPageTemplateEntryId()
