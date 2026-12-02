@@ -13,7 +13,8 @@ function main {
 	local forward_target=brianchandotcom/liferay-portal
 	local repository=liferay/liferay-portal
 
-	if git remote --verbose | grep --extended-regexp "[:/]liferay/liferay-portal-ee(\.git)? " > /dev/null
+	if git remote --verbose | grep --extended-regexp "[:/]liferay/liferay-portal-ee(\.git)? " > /dev/null &&
+	   { ! git rev-parse --quiet --verify master-private > /dev/null || git merge-base HEAD master-private > /dev/null; }
 	then
 		base_branch=master-private
 		forward_target=""
@@ -97,6 +98,11 @@ function main {
 			base_ref=${forward_tip}
 
 			echo "The branch sits on ${forward_target}, so the diff is taken against ${forward_tip} and the pull request goes to ${forward_target}"
+		fi
+
+		if ! git merge-base HEAD "${base_ref}" > /dev/null
+		then
+			_exit_with_error "The branch shares no history with ${base_ref}, so it cannot be rebased onto it"
 		fi
 
 		if ! git rebase --quiet "${base_ref}" > /dev/null 2>&1
