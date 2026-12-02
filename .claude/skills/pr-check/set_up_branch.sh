@@ -37,7 +37,10 @@ function main {
 
 	local remote
 
-	remote=$(git remote | grep --line-regexp upstream)
+	if git ls-remote --exit-code --heads upstream "${base_branch}" > /dev/null 2>&1
+	then
+		remote=upstream
+	fi
 
 	if [[ -z ${remote} ]]
 	then
