@@ -105,6 +105,15 @@ function main {
 			_exit_with_error "The branch shares no history with ${base_ref}, so it cannot be rebased onto it"
 		fi
 
+		local added_commits
+
+		added_commits=$(git rev-list --count "${base_ref}..HEAD")
+
+		if (( added_commits > 500 ))
+		then
+			_exit_with_error "The branch adds ${added_commits} commits over ${base_ref}, so it did not start from ${base_branch}. \"pr-check\" runs only on a branch from ${base_branch}."
+		fi
+
 		if ! git rebase --quiet "${base_ref}" > /dev/null 2>&1
 		then
 			local unmerged_files
