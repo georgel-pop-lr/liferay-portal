@@ -106,7 +106,7 @@ public class AddLayoutUtilityPageEntryMVCActionCommand
 
 		return _layoutUtilityPageEntryService.addLayoutUtilityPageEntry(
 			null, serviceContext.getScopeGroupId(), 0, 0, false, name, type,
-			masterLayoutPageTemplateEntryERC, serviceContext);
+			masterLayoutPageTemplateEntryERC, null, serviceContext);
 	}
 
 	private String _getRedirectURL(

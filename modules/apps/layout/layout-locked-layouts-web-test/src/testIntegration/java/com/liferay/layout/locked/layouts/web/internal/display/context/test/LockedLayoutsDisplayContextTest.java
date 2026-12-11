@@ -358,7 +358,7 @@ public class LockedLayoutsDisplayContextTest {
 			_serviceContext.getScopeGroupId(), draftLayout.getClassPK(), 0,
 			false, RandomTestUtil.randomString(),
 			LayoutUtilityPageEntryConstants.TYPE_SC_INTERNAL_SERVER_ERROR, null,
-			_serviceContext);
+			null, _serviceContext);
 
 		return draftLayout;
 	}
