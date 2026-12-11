@@ -556,7 +556,8 @@ public class SitePageResourceImpl
 				layout.getPlid(), layout.getNameMap(),
 				SitePageTypeUtil.toInternalType(sitePage.getType()),
 				layout.getClassNameId(), layout.getClassPK(),
-				layout.getMasterLayoutPageTemplateEntryERC(), serviceContext);
+				layout.getMasterLayoutPageTemplateEntryERC(), null,
+				serviceContext);
 		}
 		else if ((sitePage.getType() != null) &&
 				 !Objects.equals(

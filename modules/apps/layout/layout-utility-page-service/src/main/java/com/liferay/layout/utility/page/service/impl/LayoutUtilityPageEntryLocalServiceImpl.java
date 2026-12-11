@@ -462,7 +462,8 @@ public class LayoutUtilityPageEntryLocalServiceImpl
 				externalReferenceCode),
 			userId, groupId, false, 0, 0, 0, titleMap, titleMap, null, null,
 			null, LayoutConstants.TYPE_UTILITY, typeSettings, true, true,
-			new HashMap<>(), masterLayoutPageTemplateEntryERC, serviceContext);
+			new HashMap<>(), masterLayoutPageTemplateEntryERC, null,
+			serviceContext);
 
 		Layout draftLayout = layout.fetchDraftLayout();
 

@@ -977,7 +977,7 @@ public class LayoutPageTemplateEntryLocalServiceImpl
 				externalReferenceCode),
 			userId, groupId, privateLayout, 0, 0, 0, titleMap, titleMap, null,
 			null, null, layoutType, typeSettings, true, true, new HashMap<>(),
-			masterLayoutPageTemplateEntryERC, serviceContext);
+			masterLayoutPageTemplateEntryERC, null, serviceContext);
 
 		Layout draftLayout = layout.fetchDraftLayout();
 

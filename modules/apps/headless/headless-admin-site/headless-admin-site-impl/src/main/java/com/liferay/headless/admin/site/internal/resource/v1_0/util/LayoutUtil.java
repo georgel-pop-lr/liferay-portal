@@ -134,7 +134,7 @@ public class LayoutUtil {
 				groupId, privateLayout, parentLayoutId, 0, 0, nameMap, titleMap,
 				descriptionMap, keywordsMap, robotsMap, type,
 				typeSettingsUnicodeProperties.toString(), hidden, system,
-				friendlyURLMap, null, serviceContext);
+				friendlyURLMap, null, null, serviceContext);
 
 			return LayoutLocalServiceUtil.updateStatus(
 				serviceContext.getUserId(), layout.getPlid(), status,
@@ -237,7 +237,8 @@ public class LayoutUtil {
 			groupId, privateLayout, parentLayoutId, 0, 0, nameMap, titleMap,
 			descriptionMap, keywordsMap, robotsMap, type,
 			typeSettingsUnicodeProperties.toString(), hidden, system,
-			friendlyURLMap, masterLayoutPageTemplateEntryERC, serviceContext);
+			friendlyURLMap, masterLayoutPageTemplateEntryERC, null,
+			serviceContext);
 
 		Layout draftLayout = layout.fetchDraftLayout();
 
@@ -325,7 +326,7 @@ public class LayoutUtil {
 		return LayoutServiceUtil.addLayout(
 			externalReferenceCode, groupId, privateLayout, parentLayoutId,
 			nameMap, null, null, null, null, type, typeSettings,
-			hiddenFromNavigation, friendlyURLMap, null, serviceContext);
+			hiddenFromNavigation, friendlyURLMap, null, null, serviceContext);
 	}
 
 	public static Layout addPortletLayout(
@@ -353,7 +354,7 @@ public class LayoutUtil {
 			externalReferenceCode, groupId, privateLayout, parentLayoutId,
 			nameMap, titleMap, descriptionMap, keywordsMap, robotsMap,
 			LayoutConstants.TYPE_PORTLET, typeSettings, hiddenFromNavigation,
-			friendlyURLMap, null, serviceContext);
+			friendlyURLMap, null, null, serviceContext);
 
 		layout = updateLayout(
 			cetManager, null, infoItemServiceRegistry, layout,

@@ -111,7 +111,7 @@ public class EditLayoutModeProductNavigationControlMenuEntry
 					layout.getRobotsMap(), layout.getType(),
 					unicodeProperties.toString(), true, true,
 					Collections.emptyMap(),
-					layout.getMasterLayoutPageTemplateEntryERC(),
+					layout.getMasterLayoutPageTemplateEntryERC(), null,
 					serviceContext);
 
 				draftLayout = _layoutLocalService.copyLayoutContent(
