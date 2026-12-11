@@ -626,7 +626,7 @@ public class PageSpecificationResourceTest
 			Collections.emptyMap(), Collections.emptyMap(),
 			Collections.emptyMap(), type, _getTypeSettings(), false, false,
 			Collections.emptyMap(),
-			_getMasterLayoutPageTemplateEntryERC(serviceContext),
+			_getMasterLayoutPageTemplateEntryERC(serviceContext), null,
 			serviceContext);
 	}
 

@@ -182,7 +182,7 @@ public class LayoutUtilityPageEntryDraftLayoutUpgradeProcessTest {
 			draftLayout.getTitleMap(), draftLayout.getDescriptionMap(),
 			draftLayout.getKeywordsMap(), draftLayout.getRobotsMap(),
 			draftLayout.getType(), draftLayout.getTypeSettings(), true, true,
-			Collections.emptyMap(), null, _serviceContext);
+			Collections.emptyMap(), null, null, _serviceContext);
 	}
 
 	private LayoutUtilityPageEntry _addLayoutUtilityPageEntry(

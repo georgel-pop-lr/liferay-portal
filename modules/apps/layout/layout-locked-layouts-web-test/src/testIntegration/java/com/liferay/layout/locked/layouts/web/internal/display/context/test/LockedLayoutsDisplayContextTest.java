@@ -322,7 +322,7 @@ public class LockedLayoutsDisplayContextTest {
 			UnicodePropertiesBuilder.put(
 				LayoutTypeSettingsConstants.KEY_PUBLISHED, "true"
 			).buildString(),
-			false, false, Collections.emptyMap(), null, _serviceContext);
+			false, false, Collections.emptyMap(), null, null, _serviceContext);
 
 		Layout draftLayout = layout.fetchDraftLayout();
 

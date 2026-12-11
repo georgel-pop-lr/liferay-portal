@@ -411,7 +411,8 @@ public class LayoutLocalServiceTest {
 			layout = _layoutLocalService.convertEmptyLayout(
 				TestPropsValues.getUserId(), layout.getPlid(),
 				RandomTestUtil.randomLocaleStringMap(),
-				LayoutConstants.TYPE_CONTENT, 0, 0, null, _serviceContext);
+				LayoutConstants.TYPE_CONTENT, 0, 0, null, null,
+				_serviceContext);
 		}
 		finally {
 			_serviceContext.removeAttribute("layout.instanceable.allowed");
@@ -429,7 +430,7 @@ public class LayoutLocalServiceTest {
 		layout = _layoutLocalService.convertEmptyLayout(
 			TestPropsValues.getUserId(), layout.getPlid(),
 			RandomTestUtil.randomLocaleStringMap(),
-			LayoutConstants.TYPE_PORTLET, 0, 0, null, _serviceContext);
+			LayoutConstants.TYPE_PORTLET, 0, 0, null, null, _serviceContext);
 
 		Assert.assertTrue(layout.isTypePortlet());
 	}
@@ -477,7 +478,7 @@ public class LayoutLocalServiceTest {
 			).put(
 				LocaleUtil.US, "/englishurl"
 			).build(),
-			null, _serviceContext);
+			null, null, _serviceContext);
 
 		Map<Locale, String> friendlyURLMap = layout.getFriendlyURLMap();
 
@@ -812,7 +813,7 @@ public class LayoutLocalServiceTest {
 				publishedLayout.getRobotsMap(), publishedLayout.getType(),
 				unicodeProperties.toString(), true, true,
 				Collections.emptyMap(),
-				publishedLayout.getMasterLayoutPageTemplateEntryERC(),
+				publishedLayout.getMasterLayoutPageTemplateEntryERC(), null,
 				serviceContext);
 
 			draftLayout = _layoutLocalService.copyLayoutContent(
