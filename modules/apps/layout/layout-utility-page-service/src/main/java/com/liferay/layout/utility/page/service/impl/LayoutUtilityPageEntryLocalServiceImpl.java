@@ -408,7 +408,9 @@ public class LayoutUtilityPageEntryLocalServiceImpl
 			draftLayout.getStyleBookEntryScopeERC(),
 			draftLayout.getFaviconFileEntryERC(),
 			draftLayout.getFaviconFileEntryScopeERC(),
-			draftLayout.getMasterLayoutPageTemplateEntryERC(), serviceContext);
+			draftLayout.getMasterLayoutPageTemplateEntryERC(),
+			draftLayout.getMasterLayoutPageTemplateEntryScopeERC(),
+			serviceContext);
 
 		Layout layout = _layoutLocalService.getLayout(
 			layoutUtilityPageEntry.getPlid());
@@ -422,7 +424,8 @@ public class LayoutUtilityPageEntryLocalServiceImpl
 			layout.getStyleBookEntryERC(), layout.getStyleBookEntryScopeERC(),
 			layout.getFaviconFileEntryERC(),
 			layout.getFaviconFileEntryScopeERC(),
-			layout.getMasterLayoutPageTemplateEntryERC(), serviceContext);
+			layout.getMasterLayoutPageTemplateEntryERC(),
+			layout.getMasterLayoutPageTemplateEntryScopeERC(), serviceContext);
 
 		return layoutUtilityPageEntry;
 	}
