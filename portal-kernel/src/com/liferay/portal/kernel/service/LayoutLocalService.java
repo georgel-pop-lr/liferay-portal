@@ -120,6 +120,8 @@ public interface LayoutLocalService
 	 FriendlyURLNormalizerUtil#normalize(String)}.
 	 * @param masterLayoutPageTemplateEntryERC the external reference code of
 	 the master layout page template entry
+	 * @param masterLayoutPageTemplateEntryScopeERC the scope external
+	 reference code of the master layout page template entry
 	 * @param serviceContext the service context to be applied. Must set the
 	 UUID for the layout. Can set the creation date, modification
 	 date, and expando bridge attributes for the layout. For layouts
@@ -146,6 +148,7 @@ public interface LayoutLocalService
 			String type, String typeSettings, boolean hidden, boolean system,
 			Map<Locale, String> friendlyURLMap,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws PortalException;
 
@@ -377,6 +380,7 @@ public interface LayoutLocalService
 			long userId, long plid, Map<Locale, String> nameMap, String type,
 			long classNameId, long classPK,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws Exception;
 
@@ -1723,4 +1727,4 @@ public interface LayoutLocalService
 		throws E;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:813135917
+// LIFERAY-SERVICE-BUILDER-HASH:-912596211
