@@ -1160,6 +1160,7 @@ public class FriendlyURLServletTest {
 			layout.getStyleBookEntryScopeERC(), layout.getFaviconFileEntryERC(),
 			layout.getFaviconFileEntryScopeERC(),
 			layout.getMasterLayoutPageTemplateEntryERC(),
+			layout.getMasterLayoutPageTemplateEntryScopeERC(),
 			ServiceContextTestUtil.getServiceContext());
 
 		mockHttpServletRequest.setAttribute(

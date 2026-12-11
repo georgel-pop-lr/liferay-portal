@@ -364,14 +364,10 @@ public class EditLayoutDesignMVCActionCommandTest {
 				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
 				WorkflowConstants.STATUS_APPROVED);
 
-		MockMultipartHttpServletRequest mockMultipartHttpServletRequest =
-			new MockMultipartHttpServletRequest();
-
-		mockMultipartHttpServletRequest.addParameter(
-			"masterLayoutPageTemplateEntryERC",
-			siteMasterLayoutPageTemplateEntry.getExternalReferenceCode());
-
-		_updateLayout(draftLayout, mockMultipartHttpServletRequest);
+		_updateLayout(
+			_getMockActionRequest(draftLayout),
+			siteMasterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			StringPool.BLANK);
 
 		LayoutTestUtil.assertMasterLayout(
 			_layoutLocalService.getLayout(draftLayout.getPlid()),
@@ -479,7 +475,7 @@ public class EditLayoutDesignMVCActionCommandTest {
 			draftLayout.isHidden(), draftLayout.getFriendlyURLMap(), false,
 			null, styleBookEntry.getExternalReferenceCode(), null,
 			fileEntry.getExternalReferenceCode(), faviconFileEntryScopeERC,
-			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(), null,
 			ServiceContextTestUtil.getServiceContext(_group.getGroupId()));
 
 		_updateLayout(draftLayout, new MockMultipartHttpServletRequest());
