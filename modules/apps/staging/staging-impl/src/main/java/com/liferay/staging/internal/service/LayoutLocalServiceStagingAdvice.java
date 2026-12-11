@@ -126,6 +126,7 @@ public class LayoutLocalServiceStagingAdvice {
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws PortalException {
 
@@ -186,7 +187,7 @@ public class LayoutLocalServiceStagingAdvice {
 				friendlyURLMap, hasIconImage, iconBytes, styleBookEntryERC,
 				styleBookEntryScopeERC, faviconFileEntryERC,
 				faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-				serviceContext);
+				masterLayoutPageTemplateEntryScopeERC, serviceContext);
 		}
 
 		layoutLocalService.updateAsset(
@@ -813,7 +814,7 @@ public class LayoutLocalServiceStagingAdvice {
 			}
 			else if (methodName.equals("updateLayout") &&
 					 ((arguments.length == 15) || (arguments.length == 16) ||
-					  (arguments.length == 20))) {
+					  (arguments.length == 21))) {
 
 				Map<Locale, String> friendlyURLMap = null;
 
@@ -833,6 +834,7 @@ public class LayoutLocalServiceStagingAdvice {
 				String faviconFileEntryERC = null;
 				String faviconFileEntryScopeERC = null;
 				String masterLayoutPageTemplateEntryERC = null;
+				String masterLayoutPageTemplateEntryScopeERC = null;
 
 				ServiceContext serviceContext = null;
 
@@ -844,14 +846,16 @@ public class LayoutLocalServiceStagingAdvice {
 
 					serviceContext = (ServiceContext)arguments[15];
 				}
-				else if (arguments.length == 20) {
+				else if (arguments.length == 21) {
 					styleBookEntryERC = (String)arguments[14];
 					styleBookEntryScopeERC = (String)arguments[15];
 					faviconFileEntryERC = (String)arguments[16];
 					faviconFileEntryScopeERC = (String)arguments[17];
 					masterLayoutPageTemplateEntryERC = (String)arguments[18];
+					masterLayoutPageTemplateEntryScopeERC =
+						(String)arguments[19];
 
-					serviceContext = (ServiceContext)arguments[19];
+					serviceContext = (ServiceContext)arguments[20];
 				}
 
 				returnValue = updateLayout(
@@ -866,7 +870,8 @@ public class LayoutLocalServiceStagingAdvice {
 					(Boolean)arguments[12], (byte[])arguments[13],
 					styleBookEntryERC, styleBookEntryScopeERC,
 					faviconFileEntryERC, faviconFileEntryScopeERC,
-					masterLayoutPageTemplateEntryERC, serviceContext);
+					masterLayoutPageTemplateEntryERC,
+					masterLayoutPageTemplateEntryScopeERC, serviceContext);
 			}
 			else {
 				if (methodName.equals("updateLayout") &&

@@ -467,8 +467,9 @@ public class LayoutUtil {
 				layout.getStyleBookEntryScopeERC(),
 				layout.getFaviconFileEntryERC(),
 				layout.getFaviconFileEntryScopeERC(),
-				layout.getMasterLayoutPageTemplateEntryERC(), friendlyURLMap,
-				serviceContext);
+				layout.getMasterLayoutPageTemplateEntryERC(),
+				layout.getMasterLayoutPageTemplateEntryScopeERC(),
+				friendlyURLMap, serviceContext);
 		}
 
 		PageSpecification[] sortedContentPageSpecifications =
@@ -578,7 +579,7 @@ public class LayoutUtil {
 
 		layout = _updateLayout(
 			layout, nameMap, null, null, null, null, null, null, null, null,
-			null, friendlyURLMap, serviceContext);
+			null, null, friendlyURLMap, serviceContext);
 
 		UnicodeProperties layoutTypeSettingsUnicodeProperties =
 			layout.getTypeSettingsProperties();
@@ -1223,7 +1224,7 @@ public class LayoutUtil {
 			faviconFileEntryERC, faviconFileEntryScopeERC,
 			_getMasterLayoutPageTemplateEntryERC(
 				serviceContext.getScopeGroupId(), layout, settings),
-			friendlyURLMap, serviceContext);
+			null, friendlyURLMap, serviceContext);
 
 		layout = LayoutLocalServiceUtil.updateIconImage(
 			layout.getPlid(), _getIconImageByteArray(settings));
@@ -1238,6 +1239,7 @@ public class LayoutUtil {
 			String styleBookEntryERC, String styleBookEntryScopeERC,
 			String faviconFileEntryERC, String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			Map<Locale, String> friendlyURLMap, ServiceContext serviceContext)
 		throws Exception {
 
@@ -1258,7 +1260,7 @@ public class LayoutUtil {
 			friendlyURLMap, layout.getIconImage(), null, styleBookEntryERC,
 			styleBookEntryScopeERC, faviconFileEntryERC,
 			faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-			serviceContext);
+			masterLayoutPageTemplateEntryScopeERC, serviceContext);
 	}
 
 	private static Layout _updateLookAndFeel(Layout layout, Settings settings)

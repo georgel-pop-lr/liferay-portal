@@ -227,6 +227,9 @@ public class EditLayoutDesignMVCActionCommand extends BaseMVCActionCommand {
 			String masterLayoutPageTemplateEntryERC = ParamUtil.getString(
 				uploadPortletRequest, "masterLayoutPageTemplateEntryERC",
 				layout.getMasterLayoutPageTemplateEntryERC());
+			String masterLayoutPageTemplateEntryScopeERC = ParamUtil.getString(
+				uploadPortletRequest, "masterLayoutPageTemplateEntryScopeERC",
+				layout.getMasterLayoutPageTemplateEntryScopeERC());
 
 			ServiceContext serviceContext = ServiceContextFactory.getInstance(
 				Layout.class.getName(), actionRequest);
@@ -263,22 +266,7 @@ public class EditLayoutDesignMVCActionCommand extends BaseMVCActionCommand {
 				!deleteLogo, iconBytes, styleBookEntryERC,
 				styleBookEntryScopeERC, faviconFileEntryERC,
 				faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-				serviceContext);
-
-			String masterLayoutPageTemplateEntryScopeERC = ParamUtil.getString(
-				uploadPortletRequest, "masterLayoutPageTemplateEntryScopeERC",
-				layout.getMasterLayoutPageTemplateEntryScopeERC());
-
-			if (!StringUtil.equals(
-					masterLayoutPageTemplateEntryScopeERC,
-					layout.getMasterLayoutPageTemplateEntryScopeERC())) {
-
-				layout =
-					_layoutLocalService.updateMasterLayoutPageTemplateEntry(
-						groupId, layout.isPrivateLayout(), layout.getLayoutId(),
-						masterLayoutPageTemplateEntryERC,
-						masterLayoutPageTemplateEntryScopeERC);
-			}
+				masterLayoutPageTemplateEntryScopeERC, serviceContext);
 
 			_updateClientExtensionEntryRels(
 				actionRequest, layout, themeDisplay.getUserId());
@@ -306,6 +294,7 @@ public class EditLayoutDesignMVCActionCommand extends BaseMVCActionCommand {
 					styleBookEntryERC, styleBookEntryScopeERC,
 					faviconFileEntryERC, faviconFileEntryScopeERC,
 					draftLayout.getMasterLayoutPageTemplateEntryERC(),
+					draftLayout.getMasterLayoutPageTemplateEntryScopeERC(),
 					serviceContext);
 
 				_updateClientExtensionEntryRels(
