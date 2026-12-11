@@ -1760,6 +1760,8 @@ public class LayoutLocalServiceUtil {
 	 code of the layout's new favicon
 	 * @param masterLayoutPageTemplateEntryERC the external reference code of
 	 the master layout page template entry
+	 * @param masterLayoutPageTemplateEntryScopeERC the scope external
+	 reference code of the master layout page template entry
 	 * @param serviceContext the service context to be applied. Can set the
 	 modification date and expando bridge attributes for the layout.
 	 For layouts that are linked to a layout prototype, attributes
@@ -1784,6 +1786,7 @@ public class LayoutLocalServiceUtil {
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws PortalException {
 
@@ -1793,7 +1796,7 @@ public class LayoutLocalServiceUtil {
 			friendlyURLMap, hasIconImage, iconBytes, styleBookEntryERC,
 			styleBookEntryScopeERC, faviconFileEntryERC,
 			faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-			serviceContext);
+			masterLayoutPageTemplateEntryScopeERC, serviceContext);
 	}
 
 	public static Layout updateLayout(
@@ -2130,4 +2133,4 @@ public class LayoutLocalServiceUtil {
 	private static volatile LayoutLocalService _service;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:501675352
+// LIFERAY-SERVICE-BUILDER-HASH:1496869603

@@ -970,6 +970,8 @@ public class LayoutServiceWrapper
 	 code of the layout's new favicon
 	 * @param masterLayoutPageTemplateEntryERC the external reference code key
 	 of the master layout page template entry
+	 * @param masterLayoutPageTemplateEntryScopeERC the scope external
+	 reference code of the master layout page template entry
 	 * @param serviceContext the service context to be applied. Can set the
 	 modification date and expando bridge attributes for the layout.
 	 * @return the updated layout
@@ -990,6 +992,7 @@ public class LayoutServiceWrapper
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws com.liferay.portal.kernel.exception.PortalException {
 
@@ -999,7 +1002,7 @@ public class LayoutServiceWrapper
 			hidden, friendlyURLMap, hasIconImage, iconBytes, styleBookEntryERC,
 			styleBookEntryScopeERC, faviconFileEntryERC,
 			faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-			serviceContext);
+			masterLayoutPageTemplateEntryScopeERC, serviceContext);
 	}
 
 	/**
@@ -1221,4 +1224,4 @@ public class LayoutServiceWrapper
 	private LayoutService _layoutService;
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:-495587255
+// LIFERAY-SERVICE-BUILDER-HASH:109248396
