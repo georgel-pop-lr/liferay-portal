@@ -1516,6 +1516,8 @@ public class LayoutServiceImpl extends LayoutServiceBaseImpl {
 	 *         code of the layout's new favicon
 	 * @param  masterLayoutPageTemplateEntryERC the external reference code key
 	 *         of the master layout page template entry
+	 * @param  masterLayoutPageTemplateEntryScopeERC the scope external
+	 *         reference code of the master layout page template entry
 	 * @param  serviceContext the service context to be applied. Can set the
 	 *         modification date and expando bridge attributes for the layout.
 	 * @return the updated layout
@@ -1533,6 +1535,7 @@ public class LayoutServiceImpl extends LayoutServiceBaseImpl {
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws PortalException {
 
@@ -1548,7 +1551,7 @@ public class LayoutServiceImpl extends LayoutServiceBaseImpl {
 			hidden, friendlyURLMap, hasIconImage, iconBytes, styleBookEntryERC,
 			styleBookEntryScopeERC, faviconFileEntryERC,
 			faviconFileEntryScopeERC, masterLayoutPageTemplateEntryERC,
-			serviceContext);
+			masterLayoutPageTemplateEntryScopeERC, serviceContext);
 
 		if (!(layout.getLayoutType() instanceof LayoutTypePortlet)) {
 			checkLayoutTypeSettings(

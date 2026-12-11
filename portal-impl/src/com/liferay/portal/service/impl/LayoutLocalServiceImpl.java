@@ -867,16 +867,8 @@ public class LayoutLocalServiceImpl extends LayoutLocalServiceBaseImpl {
 			layout.isIconImage(), null, layout.getStyleBookEntryERC(),
 			layout.getStyleBookEntryScopeERC(), layout.getFaviconFileEntryERC(),
 			layout.getFaviconFileEntryScopeERC(),
-			masterLayoutPageTemplateEntryERC, serviceContext);
-
-		if (Validator.isNotNull(masterLayoutPageTemplateEntryERC) &&
-			Validator.isNotNull(masterLayoutPageTemplateEntryScopeERC)) {
-
-			layout = layoutLocalService.updateMasterLayoutPageTemplateEntry(
-				layout.getGroupId(), layout.isPrivateLayout(),
-				layout.getLayoutId(), masterLayoutPageTemplateEntryERC,
-				masterLayoutPageTemplateEntryScopeERC);
-		}
+			masterLayoutPageTemplateEntryERC,
+			masterLayoutPageTemplateEntryScopeERC, serviceContext);
 
 		if (Objects.equals(type, LayoutConstants.TYPE_CONTENT) &&
 			(layout.fetchDraftLayout() == null)) {
@@ -3169,6 +3161,8 @@ public class LayoutLocalServiceImpl extends LayoutLocalServiceBaseImpl {
 	 *         code of the layout's new favicon
 	 * @param  masterLayoutPageTemplateEntryERC the external reference code of
 	 *         the master layout page template entry
+	 * @param  masterLayoutPageTemplateEntryScopeERC the scope external
+	 *         reference code of the master layout page template entry
 	 * @param  serviceContext the service context to be applied. Can set the
 	 *         modification date and expando bridge attributes for the layout.
 	 *         For layouts that are linked to a layout prototype, attributes
@@ -3192,6 +3186,7 @@ public class LayoutLocalServiceImpl extends LayoutLocalServiceBaseImpl {
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			ServiceContext serviceContext)
 		throws PortalException {
 
@@ -3232,7 +3227,8 @@ public class LayoutLocalServiceImpl extends LayoutLocalServiceBaseImpl {
 			groupId, privateLayout, layoutId, parentLayoutId);
 
 		_validateMasterLayoutPageTemplateEntryERC(
-			layout, masterLayoutPageTemplateEntryERC, null);
+			layout, masterLayoutPageTemplateEntryERC,
+			masterLayoutPageTemplateEntryScopeERC);
 
 		if (parentLayoutId != layout.getParentLayoutId()) {
 			layout.setParentPlid(
@@ -3264,9 +3260,10 @@ public class LayoutLocalServiceImpl extends LayoutLocalServiceBaseImpl {
 		layout.setStyleBookEntryScopeERC(styleBookEntryScopeERC);
 		layout.setFaviconFileEntryERC(faviconFileEntryERC);
 		layout.setFaviconFileEntryScopeERC(faviconFileEntryScopeERC);
-
-		_updateMasterLayoutPageTemplateEntryERC(
-			layout, masterLayoutPageTemplateEntryERC);
+		layout.setMasterLayoutPageTemplateEntryERC(
+			masterLayoutPageTemplateEntryERC);
+		layout.setMasterLayoutPageTemplateEntryScopeERC(
+			masterLayoutPageTemplateEntryScopeERC);
 
 		boolean layoutUpdateable = ParamUtil.getBoolean(
 			serviceContext, Sites.LAYOUT_UPDATEABLE, true);
