@@ -2393,6 +2393,7 @@ public class LayoutServiceHttp {
 			String styleBookEntryScopeERC, String faviconFileEntryERC,
 			String faviconFileEntryScopeERC,
 			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC,
 			com.liferay.portal.kernel.service.ServiceContext serviceContext)
 		throws com.liferay.portal.kernel.exception.PortalException {
 
@@ -2407,7 +2408,8 @@ public class LayoutServiceHttp {
 				robotsMap, type, hidden, friendlyURLMap, hasIconImage,
 				iconBytes, styleBookEntryERC, styleBookEntryScopeERC,
 				faviconFileEntryERC, faviconFileEntryScopeERC,
-				masterLayoutPageTemplateEntryERC, serviceContext);
+				masterLayoutPageTemplateEntryERC,
+				masterLayoutPageTemplateEntryScopeERC, serviceContext);
 
 			Object returnObj = null;
 
@@ -3088,7 +3090,8 @@ public class LayoutServiceHttp {
 			java.util.Map.class, java.util.Map.class, String.class,
 			boolean.class, java.util.Map.class, boolean.class, byte[].class,
 			String.class, String.class, String.class, String.class,
-			String.class, com.liferay.portal.kernel.service.ServiceContext.class
+			String.class, String.class,
+			com.liferay.portal.kernel.service.ServiceContext.class
 		};
 	private static final Class<?>[] _updateLookAndFeelParameterTypes59 =
 		new Class[] {
@@ -3124,4 +3127,4 @@ public class LayoutServiceHttp {
 		new Class[] {long.class, boolean.class, long.class, String.class};
 
 }
-// LIFERAY-SERVICE-BUILDER-HASH:1865116989
+// LIFERAY-SERVICE-BUILDER-HASH:-992508410
