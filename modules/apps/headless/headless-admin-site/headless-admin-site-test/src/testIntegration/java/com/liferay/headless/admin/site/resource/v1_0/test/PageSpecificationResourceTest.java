@@ -1935,7 +1935,7 @@ public class PageSpecificationResourceTest
 			layout.isHidden(), layout.getFriendlyURLMap(),
 			layout.getIconImage(), null, _getStyleBookEntryERC(serviceContext),
 			null, null, null, layout.getMasterLayoutPageTemplateEntryERC(),
-			serviceContext);
+			layout.getMasterLayoutPageTemplateEntryScopeERC(), serviceContext);
 	}
 
 	@Inject
