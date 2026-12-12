@@ -2893,7 +2893,9 @@ public class BundleSiteInitializer implements SiteInitializer {
 				layout.getStyleBookEntryScopeERC(),
 				pageJSONObject.getString("faviconFileEntryERC"),
 				pageJSONObject.getString("faviconFileEntryScopeERC"),
-				layout.getMasterLayoutPageTemplateEntryERC(), serviceContext);
+				layout.getMasterLayoutPageTemplateEntryERC(),
+				layout.getMasterLayoutPageTemplateEntryScopeERC(),
+				serviceContext);
 
 			_layoutLocalService.updateTypeSettings(
 				layout, unicodeProperties.toString());
