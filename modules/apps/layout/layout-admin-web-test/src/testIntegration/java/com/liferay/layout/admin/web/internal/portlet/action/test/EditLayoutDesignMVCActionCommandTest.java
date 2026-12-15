@@ -15,7 +15,9 @@ import com.liferay.layout.constants.LayoutTypeSettingsConstants;
 import com.liferay.layout.page.template.constants.LayoutPageTemplateEntryTypeConstants;
 import com.liferay.layout.page.template.model.LayoutPageTemplateEntry;
 import com.liferay.layout.page.template.test.util.DisplayPageTemplateTestUtil;
+import com.liferay.layout.page.template.test.util.LayoutPageTemplateTestUtil;
 import com.liferay.layout.test.util.ContentLayoutTestUtil;
+import com.liferay.layout.test.util.DesignLibraryTestUtil;
 import com.liferay.layout.test.util.LayoutTestUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.LayoutNameException;
@@ -39,6 +41,7 @@ import com.liferay.portal.kernel.test.portlet.MockActionRequest;
 import com.liferay.portal.kernel.test.portlet.MockActionResponse;
 import com.liferay.portal.kernel.test.portlet.MockLiferayPortletActionRequest;
 import com.liferay.portal.kernel.test.rule.AggregateTestRule;
+import com.liferay.portal.kernel.test.util.FeatureFlagTestUtil;
 import com.liferay.portal.kernel.test.util.GroupTestUtil;
 import com.liferay.portal.kernel.test.util.RandomTestUtil;
 import com.liferay.portal.kernel.test.util.ServiceContextTestUtil;
@@ -57,6 +60,7 @@ import com.liferay.portal.kernel.workflow.WorkflowConstants;
 import com.liferay.portal.test.log.LogCapture;
 import com.liferay.portal.test.log.LogEntry;
 import com.liferay.portal.test.log.LoggerTestUtil;
+import com.liferay.portal.test.rule.FeatureFlag;
 import com.liferay.portal.test.rule.Inject;
 import com.liferay.portal.test.rule.LiferayIntegrationTestRule;
 import com.liferay.portal.test.rule.PermissionCheckerMethodTestRule;
@@ -285,6 +289,91 @@ public class EditLayoutDesignMVCActionCommandTest {
 						KEY_DESIGN_CONFIGURATION_MODIFIED)));
 	}
 
+	@FeatureFlag("LPD-57283")
+	@Test
+	@TestInfo("LPD-109973")
+	public void testUpdateLayoutWithDesignLibraryMasterLayout()
+		throws Exception {
+
+		FeatureFlagTestUtil.invokeFeatureFlagListeners(
+			_group.getCompanyId(), true, "LPD-57283");
+
+		Group designLibraryGroup = DesignLibraryTestUtil.addDesignLibraryGroup(
+			_group.getGroupId(), true);
+
+		Layout layout = LayoutTestUtil.addTypeContentLayout(_group);
+
+		Layout draftLayout = layout.fetchDraftLayout();
+
+		LayoutPageTemplateEntry masterLayoutPageTemplateEntry =
+			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
+				designLibraryGroup.getGroupId(),
+				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
+				WorkflowConstants.STATUS_APPROVED);
+
+		_updateLayout(
+			_getMockActionRequest(draftLayout),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode());
+
+		LayoutTestUtil.assertMasterLayout(
+			_layoutLocalService.getLayout(draftLayout.getPlid()),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(),
+			masterLayoutPageTemplateEntry.getPlid());
+
+		_updateLayout(draftLayout, new MockMultipartHttpServletRequest());
+
+		LayoutTestUtil.assertMasterLayout(
+			_layoutLocalService.getLayout(draftLayout.getPlid()),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			designLibraryGroup.getExternalReferenceCode(),
+			masterLayoutPageTemplateEntry.getPlid());
+
+		Group disconnectedDesignLibraryGroup =
+			DesignLibraryTestUtil.addDesignLibraryGroup(
+				_group.getGroupId(), false);
+
+		LayoutPageTemplateEntry disconnectedMasterLayoutPageTemplateEntry =
+			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
+				disconnectedDesignLibraryGroup.getGroupId(),
+				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
+				WorkflowConstants.STATUS_APPROVED);
+
+		MockActionRequest mockActionRequest = _getMockActionRequest(
+			draftLayout);
+
+		_updateLayout(
+			mockActionRequest,
+			disconnectedMasterLayoutPageTemplateEntry.
+				getExternalReferenceCode(),
+			disconnectedDesignLibraryGroup.getExternalReferenceCode());
+
+		Assert.assertTrue(SessionErrors.isEmpty(mockActionRequest));
+
+		LayoutTestUtil.assertMasterLayout(
+			_layoutLocalService.getLayout(draftLayout.getPlid()),
+			disconnectedMasterLayoutPageTemplateEntry.
+				getExternalReferenceCode(),
+			disconnectedDesignLibraryGroup.getExternalReferenceCode(), 0);
+
+		LayoutPageTemplateEntry siteMasterLayoutPageTemplateEntry =
+			LayoutPageTemplateTestUtil.addLayoutPageTemplateEntry(
+				_group.getGroupId(),
+				LayoutPageTemplateEntryTypeConstants.MASTER_LAYOUT,
+				WorkflowConstants.STATUS_APPROVED);
+
+		_updateLayout(
+			_getMockActionRequest(draftLayout),
+			siteMasterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			StringPool.BLANK);
+
+		LayoutTestUtil.assertMasterLayout(
+			_layoutLocalService.getLayout(draftLayout.getPlid()),
+			siteMasterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			StringPool.BLANK, siteMasterLayoutPageTemplateEntry.getPlid());
+	}
+
 	@Test
 	@TestInfo("LPD-107747")
 	public void testUpdateLayoutWithIconWithoutPermissions() throws Exception {
@@ -385,7 +474,7 @@ public class EditLayoutDesignMVCActionCommandTest {
 			draftLayout.isHidden(), draftLayout.getFriendlyURLMap(), false,
 			null, styleBookEntry.getExternalReferenceCode(), null,
 			fileEntry.getExternalReferenceCode(), faviconFileEntryScopeERC,
-			masterLayoutPageTemplateEntry.getExternalReferenceCode(),
+			masterLayoutPageTemplateEntry.getExternalReferenceCode(), null,
 			ServiceContextTestUtil.getServiceContext(_group.getGroupId()));
 
 		_updateLayout(draftLayout, new MockMultipartHttpServletRequest());
@@ -445,6 +534,25 @@ public class EditLayoutDesignMVCActionCommandTest {
 				UploadTestUtil.createUploadServletRequest(
 					mockMultipartHttpServletRequest, null, null),
 				null, RandomTestUtil.randomString()));
+	}
+
+	private void _updateLayout(
+			MockActionRequest mockActionRequest,
+			String masterLayoutPageTemplateEntryERC,
+			String masterLayoutPageTemplateEntryScopeERC)
+		throws Exception {
+
+		MockMultipartHttpServletRequest mockMultipartHttpServletRequest =
+			new MockMultipartHttpServletRequest();
+
+		mockMultipartHttpServletRequest.addParameter(
+			"masterLayoutPageTemplateEntryERC",
+			masterLayoutPageTemplateEntryERC);
+		mockMultipartHttpServletRequest.addParameter(
+			"masterLayoutPageTemplateEntryScopeERC",
+			masterLayoutPageTemplateEntryScopeERC);
+
+		_updateLayout(mockActionRequest, mockMultipartHttpServletRequest);
 	}
 
 	@Inject
